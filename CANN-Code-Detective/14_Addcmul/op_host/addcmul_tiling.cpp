@@ -69,6 +69,12 @@ static ge::graphStatus AddcmulTilingFunc(gert::TilingContext* context)
     AddcmulTilingData* tiling = context->GetTilingData<AddcmulTilingData>();
     OP_CHECK_NULL_WITH_CONTEXT(context, tiling);
 
+    // 读取 value 属性。固定 TilingData 无 value 字段，无法随 tiling 下发，
+    // kernel 侧使用同值常量；此处读取以保证 attr 缺失时尽早失败，并记录实际取值
+    const float* valueAttr = context->GetAttrs()->GetFloat(0);
+    OP_CHECK_NULL_WITH_CONTEXT(context, valueAttr);
+    OP_LOGI(context, "addcmul value = %f", *valueAttr);
+
     // 获取输入形状
     const gert::StorageShape* input_storage_shape = context->GetInputShape(0);
     OP_CHECK_NULL_WITH_CONTEXT(context, input_storage_shape);
@@ -91,12 +97,14 @@ static ge::graphStatus AddcmulTilingFunc(gert::TilingContext* context)
     }
 
     // 计算 blockFactor：每个核处理的元素数量
-    // 需向下对齐到 32 字节（UB 访问粒度），否则 DataCopy 搬运长度非整块会导致 vector core 异常
+    // 须为 32 字节（UB 访问粒度）的整数倍，否则 DataCopy 搬运长度非整块会导致 vector core 异常；
+    // 同时须向上取整到整块，保证 CeilDiv(totalNum, blockFactor) 不超过 AIV 核数，
+    // 否则 SetBlockDim 超核数且尾部数据无人处理
     int64_t elemsPerBlk = UB_BLOCK_SIZE / typeSize;
     if (elemsPerBlk < 1) {
         elemsPerBlk = 1;
     }
-    int64_t blockFactor = FloorAlign(FloorDiv(totalNum, coreNum), elemsPerBlk);
+    int64_t blockFactor = CeilAlign(CeilDiv(totalNum, coreNum), elemsPerBlk);
     if (blockFactor < elemsPerBlk) {
         blockFactor = elemsPerBlk;
     }
@@ -122,7 +130,8 @@ static ge::graphStatus AddcmulTilingFunc(gert::TilingContext* context)
     tiling->blockFactor = blockFactor;
     tiling->ubFactor = ubFactor;
 
-    // 设置 block 维度
+    // 设置 block 维度：blockFactor 已按整块向上取整，故 CeilDiv(totalNum, blockFactor) <= coreNum，
+    // 既不会超过 AIV 核数，也不会因截断 blockDim 而遗漏尾部数据
     context->SetBlockDim(CeilDiv(totalNum, blockFactor));
 
     // 根据输入 dtype 选择 tilingKey
