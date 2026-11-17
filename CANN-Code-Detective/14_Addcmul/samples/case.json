@@ -1,0 +1,99 @@
+{
+  "source_case": "npu_cases[0]",
+  "function": "impl",
+  "attributes": {
+    "value": 0.5
+  },
+  "inputs": [
+    {
+      "name": "input",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "input.bin",
+          "dtype": "float32",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 65536,
+          "elements": 16384,
+          "range": [
+            -10,
+            10
+          ],
+          "value": null,
+          "value_url": null,
+          "value_sha256": null
+        }
+      ]
+    },
+    {
+      "name": "x1",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "x1.bin",
+          "dtype": "float32",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 65536,
+          "elements": 16384,
+          "range": [
+            -5,
+            5
+          ],
+          "value": null,
+          "value_url": null,
+          "value_sha256": null
+        }
+      ]
+    },
+    {
+      "name": "x2",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "x2.bin",
+          "dtype": "float32",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 65536,
+          "elements": 16384,
+          "range": [
+            -5,
+            5
+          ],
+          "value": null,
+          "value_url": null,
+          "value_sha256": null
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "y.bin",
+          "dtype": "float32",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 65536,
+          "elements": 16384,
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "tol": 0.0001
+        }
+      ]
+    }
+  ]
+}
