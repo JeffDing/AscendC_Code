@@ -1,0 +1,282 @@
+
+### set_ffts_base_addr((uint64_t)281473162880672);
+
+[set_ffts_base_addr] unsupported
+[S] [RECV_INST] set_ffts_base_addr type 7
+[S] [EXECUTE] set_ffts_base_addr type 7
+
+### set_mask_norm();
+
+[set_mask_norm] unsupported
+[S] [RECV_INST] set_mask_norm type 7
+[S] [EXECUTE] set_mask_norm type 7
+
+### set_vector_mask((uint64_t)18446744073709551615, (uint64_t)18446744073709551615);
+
+[V] [RECV_INST] set_vector_mask type 6
+[V] [EXECUTE] set_vector_mask type 6
+[ALL] [TBUF_EVENT] ABS_ADDR 0xffff90a88010 0x30000 B type L1
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_EVENT] ABS_ADDR 0xffff90a07010 0x80000 B type L0A
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_EVENT] ABS_ADDR 0x2cd7ced0 0x10000 B type L1
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_EVENT] ABS_ADDR 0x2cd8cee0 0x10000 B type L0B
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_EVENT] ABS_ADDR 0xffff909e6010 0x20000 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_EVENT] ABS_ADDR 0x2c844130 0x400 B type L0C
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_EVENT] ABS_ADDR 0x2cd74e90 0x1c00 B type L0C
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_EVENT] PERSISTENT 0xffff90a88010 0x6600 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0x6600, Rate: 9.96094%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][InitMemRecord]add addr: 281473108705296len: 26112
+[ALL] [TBUF_EVENT] PERSISTENT 0xffff90a8e610 0x1980 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0x7f80, Rate: 12.4512%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][InitMemRecord]add addr: 281473108731408len: 6528
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a88010 0x3300 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xb280, Rate: 17.4316%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108705296len: 13056
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a8e610 0xcc0 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xbf40, Rate: 18.6768%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108731408len: 3264
+[ALL] [TBUF_EVENT] PERSISTENT 0xffff90a8ff90 0x20 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xbf60, Rate: 18.689%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][InitMemRecord]add addr: 281473108737936len: 32
+[ALL] [TBUF_EVENT] PERSISTENT 0xffff90a8ffb0 0x20 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xbf80, Rate: 18.7012%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][InitMemRecord]add addr: 281473108737968len: 32
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a8ff90 0x20 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xbfa0, Rate: 18.7134%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108737936len: 32
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a8ff90 0x10 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xbfb0, Rate: 18.7195%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108737936len: 16
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a8ffb0 0x20 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xbfd0, Rate: 18.7317%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108737968len: 32
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a8ffb0 0x10 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xbfe0, Rate: 18.7378%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108737968len: 16
+[ALL] [TBUF_EVENT] PERSISTENT 0xffff90a8ffd0 0x20 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xc000, Rate: 18.75%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][InitMemRecord]add addr: 281473108738000len: 32
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a8ffd0 0x10 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xc010, Rate: 18.7561%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108738000len: 16
+[ALL] [TBUF_EVENT] PERSISTENT 0xffff90a8fff0 0x40 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xc050, Rate: 18.7805%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][InitMemRecord]add addr: 281473108738032len: 64
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a8fff0 0x20 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0xc070, Rate: 18.7927%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108738032len: 32
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a88010 0x6600 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0x12670, Rate: 28.7537%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108705296len: 26112
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a88010 0x6600 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0x18c70, Rate: 38.7146%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108705296len: 26112
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a8e610 0x1980 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0x1a5f0, Rate: 41.2048%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108731408len: 6528
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+[ALL] [TBUF_EVENT] ALLOC 0xffff90a8e610 0x1980 B type UB
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0x1bf70, Rate: 43.6951%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MEMCHEK][CreateMemRecord] addr: 281473108731408len: 6528
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+
+### dsb((mem_dsb_t)0);
+
+[dsb] unsupported
+[S] [RECV_INST] dsb type 7
+[S] [EXECUTE] dsb type 7
+
+### pipe_barrier((pipe_t)PIPE_ALL);
+
+[S] [STAT] Recv 3 PC 3
+[V] [STAT] Recv 1 PC 1
+[M] [STAT] Recv 0 PC 0
+[MTE1] [STAT] Recv 0 PC 0
+[MTE2] [STAT] Recv 0 PC 0
+[MTE3] [STAT] Recv 0 PC 0
+[ALL] [STAT] Recv 0 PC 0
+ -------> Addr 0xffff90a88010 Len 0x3300 B type UB
+ -------> Addr 0xffff90a8e610 Len 0xcc0 B type UB
+ -------> Addr 0xffff90a8ff90 Len 0x20 B type UB
+ -------> Addr 0xffff90a8ff90 Len 0x10 B type UB
+ -------> Addr 0xffff90a8ffb0 Len 0x20 B type UB
+ -------> Addr 0xffff90a8ffb0 Len 0x10 B type UB
+ -------> Addr 0xffff90a8ffd0 Len 0x10 B type UB
+ -------> Addr 0xffff90a8fff0 Len 0x20 B type UB
+ -------> Addr 0xffff90a88010 Len 0x6600 B type UB
+ -------> Addr 0xffff90a88010 Len 0x6600 B type UB
+ -------> Addr 0xffff90a8e610 Len 0x1980 B type UB
+ -------> Addr 0xffff90a8e610 Len 0x1980 B type UB
+[ALL] [ErrorLeak] TBuf memory leaks number 12
+##### BackTrace #####
+  /usr/local/Ascend/cann-9.1.0/tools/tikicpulib/lib/libcpudebug_npuchk.so(_ZN6npuchk12GetBackTraceERSt19basic_ostringstreamIcSt11char_traitsIcESaIcEE+0xa4) [0xffff9385e9b0]
+  /usr/local/Ascend/cann-9.1.0/tools/tikicpulib/lib/libcpudebug_npuchk.so(_ZN6npuchk23NpuCheckErrorMsgProcessESsRSt19basic_ostringstreamIcSt11char_traitsIcESaIcEEbb+0x80) [0xffff9385ef7c]
+  /usr/local/Ascend/cann-9.1.0/tools/tikicpulib/lib/libcpudebug_npuchk.so(_ZN6npuchk6Engine14TbuffStatCheckEv+0x248) [0xffff9383b74c]
+  /usr/local/Ascend/cann-9.1.0/tools/tikicpulib/lib/libcpudebug_npuchk.so(_ZN6npuchk6Engine10EngineStatEv+0x2c) [0xffff9383b820]
+  /usr/local/Ascend/cann-9.1.0/tools/tikicpulib/lib/libcpudebug_npuchk.so(_ZN6npuchk8Executor12ExecutorStatEv+0x5c) [0xffff93845558]
+  /usr/local/Ascend/cann-9.1.0/tools/tikicpulib/lib/libcpudebug_npuchk.so(_ZN6npuchk12ExecutorStopEv+0x14) [0xffff93845c40]
+  /usr/local/Ascend/cann-9.1.0/tools/tikicpulib/lib/libcpudebug_npuchk.so(_ZN6npuchk15AscendCBlockEndEiPKciPKm+0x40) [0xffff93832ea0]
+  /usr/local/Ascend/cann-9.1.0/tools/tikicpulib/lib/libcpudebug_stubreg.so(_Z15AscendCBlockEndiPKciPKm+0x6c) [0xffff936c2f2c]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x432828]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x4276fc]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x4852f8]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x47e550]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x45d788]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x45e110]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x45e9c4]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x46bed4]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x4861c8]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x47f5a4]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x46a95c]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x44d508]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x44d470]
+  /usr/lib64/libc.so.6(+0x276c4) [0xffff925676c4]
+  /usr/lib64/libc.so.6(__libc_start_main+0x98) [0xffff925677a8]
+  ./build/op_kernel/gf2_poly_op_kernel_ut() [0x4269f0]
+
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+    UB USED: 0x1bf70, Rate: 43.6951%
+[ALL] [TBUF_STAT] ---------- tbuf used stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[ALL] [TBUF_STAT] ---------- tbuf init stat ----------
+[MTE4] [STAT] Recv 0 PC 0
+[MTE5] [STAT] Recv 0 PC 0
+[V2] [STAT] Recv 0 PC 0
+[FIX] [STAT] Recv 0 PC 0
+[Executor] [STAT] codes 18

@@ -1,0 +1,21 @@
+extern "C" __global__ [aicore] void (gf2_poly<1>)(__gm__ uint8_t* __restrict__ arg0, __gm__ uint8_t* __restrict__ arg1, __gm__ uint8_t* __restrict__ arg2, __gm__ uint8_t* __restrict__ arg3, __gm__ uint8_t* __restrict__ arg4, __gm__ uint8_t* __restrict__ arg5, __gm__ uint8_t* __restrict__ arg6) {
+set_ffts_base_addr((uint64_t)0xffff93e326a0);
+set_atomic_none();
+set_mask_norm();
+set_vector_mask((uint64_t)0xffffffffffffffff, (uint64_t)0xffffffffffffffff);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+pipe_barrier((pipe_t)PIPE_ALL);
+dsb((mem_dsb_t)0);
+pipe_barrier((pipe_t)PIPE_ALL);
+}
