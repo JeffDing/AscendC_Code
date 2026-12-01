@@ -1,132 +1,155 @@
 /*!
- * \file clip_by_value_tiling.cpp
- * \brief ClipByValue 算子 Tiling 实现
+ * \file clip_by_value.h
+ * \brief ClipByValue 算子 kernel 类定义
  */
 
-#include "register/op_def_registry.h"
-#include "op_common/log/log.h"
-#include "op_common/op_host/util/math_util.h"
-#include "op_common/op_host/util/platform_util.h"
-#include "../op_kernel/clip_by_value_tiling_data.h"
-#include "../op_kernel/clip_by_value_tiling_key.h"
+#ifndef CLIPBYVALUE_H
+#define CLIPBYVALUE_H
 
-namespace optiling {
+#include "kernel_operator.h"
+#include "kernel_tiling/kernel_tiling.h"
+#include "clip_by_value_tiling_data.h"
+#include "clip_by_value_tiling_key.h"
 
-using Ops::Base::CeilDiv;
-using Ops::Base::CeilAlign;
-using Ops::Base::FloorDiv;
-using Ops::Base::FloorAlign;
-using Ops::Base::GetUbBlockSize;
+namespace NsClipByValue {
 
-constexpr uint32_t WS_SYS_SIZE = 0U;
-constexpr int64_t TYPE_SIZE = 4;
-constexpr int64_t MIN_SPLIT_THRESHOLD = 1024;
+using namespace AscendC;
 
-static const gert::Shape g_vec_1_shape = {1};
+constexpr int32_t BUFFER_NUM = 2;
+constexpr int64_t MAX_CHUNK_ELEMS = 4096;
 
-static inline const gert::Shape EnsureNotScalar(const gert::Shape& in_shape) {
-    if (in_shape.GetDimNum() == 0) {
-        return g_vec_1_shape;
+template <typename T>
+class ClipByValue {
+public:
+    __aicore__ inline ClipByValue(){};
+
+    __aicore__ inline void Init(GM_ADDR x, GM_ADDR clip_value_min, GM_ADDR clip_value_max, GM_ADDR y, const ClipByValueTilingData* tilingData);
+    __aicore__ inline void Process();
+
+private:
+    __aicore__ inline void CopyIn(int64_t progress, int64_t currentNum);
+    __aicore__ inline void CopyOut(int64_t progress, int64_t currentNum);
+    __aicore__ inline void Compute(int64_t currentNum);
+
+private:
+    TPipe pipe;
+    TQue<QuePosition::VECIN, BUFFER_NUM> inputQueueX;
+    TQue<QuePosition::VECIN, BUFFER_NUM> inputQueueMin;
+    TQue<QuePosition::VECIN, BUFFER_NUM> inputQueueMax;
+    TQue<QuePosition::VECOUT, BUFFER_NUM> outputQueue;
+
+    GlobalTensor<T> inputGMX;
+    GlobalTensor<T> inputGMMin;
+    GlobalTensor<T> inputGMMax;
+    GlobalTensor<T> outputGMY;
+
+    int64_t totalNum_ = 0;
+    int64_t blockLength_ = 0;
+    int64_t ubLength_ = 0;
+};
+
+// TODO: 实现具体的 kernel 逻辑
+template <typename T>
+__aicore__ inline void ClipByValue<T>::Init(GM_ADDR x, GM_ADDR clip_value_min, GM_ADDR clip_value_max, GM_ADDR y, const ClipByValueTilingData* tilingData)
+{
+    // TODO: 实现 Init 逻辑
+    inputGMX.SetGlobalBuffer((__gm__ T*)x);
+    inputGMMin.SetGlobalBuffer((__gm__ T*)clip_value_min);
+    inputGMMax.SetGlobalBuffer((__gm__ T*)clip_value_max);
+    outputGMY.SetGlobalBuffer((__gm__ T*)y);
+    totalNum_ = tilingData->totalNum;
+    blockLength_ = tilingData->blockFactor;
+    ubLength_ = tilingData->ubFactor;
+    if (ubLength_ > MAX_CHUNK_ELEMS) {
+        ubLength_ = MAX_CHUNK_ELEMS;
     }
-    return in_shape;
+
+    // 初始化队列 buffer
+    pipe.InitBuffer(inputQueueX, BUFFER_NUM, static_cast<uint32_t>(ubLength_ * sizeof(T)));
+    pipe.InitBuffer(inputQueueMin, BUFFER_NUM, static_cast<uint32_t>(ubLength_ * sizeof(T)));
+    pipe.InitBuffer(inputQueueMax, BUFFER_NUM, static_cast<uint32_t>(ubLength_ * sizeof(T)));
+    pipe.InitBuffer(outputQueue, BUFFER_NUM, static_cast<uint32_t>(ubLength_ * sizeof(T)));
 }
 
-static ge::graphStatus GetPlatformInfo(gert::TilingContext* context, uint64_t& ubSize, int64_t& coreNum)
+template <typename T>
+__aicore__ inline void ClipByValue<T>::CopyIn(int64_t progress, int64_t currentNum)
 {
-    fe::PlatFormInfos* platformInfoPtr = context->GetPlatformInfo();
-    OP_CHECK_NULL_WITH_CONTEXT(context, platformInfoPtr);
-    auto ascendcPlatform = platform_ascendc::PlatformAscendC(platformInfoPtr);
-    coreNum = ascendcPlatform.GetCoreNumAiv();
-    OP_CHECK_IF(coreNum == 0, OP_LOGE(context, "coreNum is 0"), return ge::GRAPH_FAILED);
-    ascendcPlatform.GetCoreMemSize(platform_ascendc::CoreMemType::UB, ubSize);
-    OP_CHECK_IF(ubSize == 0, OP_LOGE(context, "ubSize is 0"), return ge::GRAPH_FAILED);
-    return ge::GRAPH_SUCCESS;
-}
+    // TODO: 实现 CopyIn 逻辑
+    LocalTensor<T> xLocal = inputQueueX.AllocTensor<T>();
+    LocalTensor<T> minLocal = inputQueueMin.AllocTensor<T>();
+    LocalTensor<T> maxLocal = inputQueueMax.AllocTensor<T>();
 
-static ge::graphStatus GetWorkspaceSize(gert::TilingContext* context)
-{
-    size_t* currentWorkspace = context->GetWorkspaceSizes(1);
-    OP_CHECK_NULL_WITH_CONTEXT(context, currentWorkspace);
-    currentWorkspace[0] = WS_SYS_SIZE;
-    return ge::GRAPH_SUCCESS;
-}
-
-static ge::graphStatus ClipByValueTilingFunc(gert::TilingContext* context)
-{
-    // TODO: 实现 Tiling 逻辑
-    uint64_t ubSize;
-    int64_t coreNum;
-    OP_CHECK_IF(
-        GetPlatformInfo(context, ubSize, coreNum) != ge::GRAPH_SUCCESS,
-        OP_LOGE(context, "GetPlatformInfo error"),
-        return ge::GRAPH_FAILED);
-
-    OP_CHECK_IF(
-        GetWorkspaceSize(context) != ge::GRAPH_SUCCESS,
-        OP_LOGE(context, "GetWorkspaceSize error"),
-        return ge::GRAPH_FAILED);
-
-    ClipByValueTilingData* tiling = context->GetTilingData<ClipByValueTilingData>();
-    OP_CHECK_NULL_WITH_CONTEXT(context, tiling);
-
-    // 获取输入 x 的形状，计算总元素数量
-    const gert::StorageShape* input_storage_shape = context->GetInputShape(0);
-    OP_CHECK_NULL_WITH_CONTEXT(context, input_storage_shape);
-    const gert::Shape& input_shape = input_storage_shape->GetShape();
-    int64_t totalNum = 1;
-    for (size_t i = 0; i < input_shape.GetDimNum(); i++) {
-        totalNum *= input_shape[i];
-    }
-
-    // 根据输入 dtype 确定类型大小（half/bf16=2, float=4）
-    auto inputDesc = context->GetInputDesc(0);
-    OP_CHECK_NULL_WITH_CONTEXT(context, inputDesc);
-    ge::DataType dtype = inputDesc->GetDataType();
-    int64_t typeSize = (dtype == ge::DT_FLOAT) ? TYPE_SIZE : (TYPE_SIZE / 2);
-
-    // 每个核处理的元素数量，对齐到 32（vector 处理的基本单位）
-    int64_t blockFactor = CeilAlign(CeilDiv(totalNum, coreNum), static_cast<int64_t>(32));
-
-    // 计算 UB 可容纳的元素数量
-    // kernel 中有 3 个 VECIN 队列（inputX, inputMin, inputMax）和 1 个 VECOUT 队列（outputQueue），
-    // 每个队列深度为 BUFFER_NUM(2)，总共需要 4 * 2 = 8 个 buffer，每个 buffer 容纳 ubFactor 个元素
-    constexpr int64_t bufferCount = 8;
-    int64_t ubFactor = static_cast<int64_t>(ubSize) / typeSize / bufferCount;
-    // 对齐到 32（vector 处理的基本单位）
-    ubFactor = FloorAlign(ubFactor, static_cast<int64_t>(32));
-    if (ubFactor < 32) {
-        ubFactor = 32;
-    }
-    // ubFactor 不能超过 blockFactor（每个核处理的元素数）
-    if (ubFactor > blockFactor) {
-        ubFactor = blockFactor;
-    }
-
-    // TODO: 设置 tiling 数据
-    tiling->totalNum = totalNum;
-    tiling->blockFactor = blockFactor;
-    tiling->ubFactor = ubFactor;
-
-    context->SetBlockDim(static_cast<uint32_t>(coreNum));
-
-    // 根据输入 dtype 选择 tilingKey
-    uint64_t tilingKey;
-    if (inputDesc != nullptr && (inputDesc->GetDataType() == ge::DT_FLOAT16 || inputDesc->GetDataType() == ge::DT_BF16)) {
-        tilingKey = GET_TPL_TILING_KEY(CLIPBYVALUE_TPL_SCH_MODE_0);
+    const uint32_t count = static_cast<uint32_t>(currentNum);
+    if (currentNum * sizeof(T) > 65535) {
+        // DataCopyPad 的 blockLen 为 uint16，超限时回退到 count 模式 DataCopy
+        DataCopy(xLocal, inputGMX[progress], count);
+        DataCopy(minLocal, inputGMMin[progress], count);
+        DataCopy(maxLocal, inputGMMax[progress], count);
     } else {
-        tilingKey = GET_TPL_TILING_KEY(CLIPBYVALUE_TPL_SCH_MODE_1);
+        const uint16_t blockLen = static_cast<uint16_t>(currentNum * sizeof(T));
+        DataCopyPad(xLocal, inputGMX[progress], {1, blockLen, 0, 0}, {false, 0, 0, 0});
+        DataCopyPad(minLocal, inputGMMin[progress], {1, blockLen, 0, 0}, {false, 0, 0, 0});
+        DataCopyPad(maxLocal, inputGMMax[progress], {1, blockLen, 0, 0}, {false, 0, 0, 0});
     }
-    context->SetTilingKey(tilingKey);
-    return ge::GRAPH_SUCCESS;
+
+    inputQueueX.EnQue(xLocal);
+    inputQueueMin.EnQue(minLocal);
+    inputQueueMax.EnQue(maxLocal);
 }
 
-static ge::graphStatus TilingParseForClipByValue([[maybe_unused]] gert::TilingParseContext* context)
+template <typename T>
+__aicore__ inline void ClipByValue<T>::Compute(int64_t currentNum)
 {
-    return ge::GRAPH_SUCCESS;
+    // TODO: 实现 Compute 逻辑
+    LocalTensor<T> xLocal = inputQueueX.DeQue<T>();
+    LocalTensor<T> minLocal = inputQueueMin.DeQue<T>();
+    LocalTensor<T> maxLocal = inputQueueMax.DeQue<T>();
+    LocalTensor<T> yLocal = outputQueue.AllocTensor<T>();
+
+    // y = max(min(x, clip_value_max), clip_value_min)
+    Min(yLocal, xLocal, maxLocal, static_cast<uint32_t>(currentNum));
+    Max(yLocal, yLocal, minLocal, static_cast<uint32_t>(currentNum));
+
+    inputQueueX.FreeTensor(xLocal);
+    inputQueueMin.FreeTensor(minLocal);
+    inputQueueMax.FreeTensor(maxLocal);
+    outputQueue.EnQue(yLocal);
 }
 
-struct ClipByValueCompileInfo {};
+template <typename T>
+__aicore__ inline void ClipByValue<T>::CopyOut(int64_t progress, int64_t currentNum)
+{
+    // TODO: 实现 CopyOut 逻辑
+    LocalTensor<T> yLocal = outputQueue.DeQue<T>();
 
-IMPL_OP_OPTILING(ClipByValue).Tiling(ClipByValueTilingFunc).TilingParse<ClipByValueCompileInfo>(TilingParseForClipByValue);
+    const uint32_t count = static_cast<uint32_t>(currentNum);
+    if (currentNum * sizeof(T) > 65535) {
+        DataCopy(outputGMY[progress], yLocal, count);
+    } else {
+        const uint16_t blockLen = static_cast<uint16_t>(currentNum * sizeof(T));
+        DataCopyPad(outputGMY[progress], yLocal, {1, blockLen, 0, 0});
+    }
+    outputQueue.FreeTensor(yLocal);
+}
 
-} // namespace optiling
+template <typename T>
+__aicore__ inline void ClipByValue<T>::Process()
+{
+    // TODO: 实现 Process 逻辑
+    int64_t blockIdx = GetBlockIdx();
+    int64_t start = blockLength_ * blockIdx;
+    int64_t end = start + blockLength_;
+    if (end > totalNum_) {
+        end = totalNum_;
+    }
+
+    for (int64_t progress = start; progress < end; progress += ubLength_) {
+        int64_t currentNum = (progress + ubLength_ <= end) ? ubLength_ : (end - progress);
+        CopyIn(progress, currentNum);
+        Compute(currentNum);
+        CopyOut(progress, currentNum);
+    }
+}
+
+} // namespace NsClipByValue
+#endif // CLIPBYVALUE_H
