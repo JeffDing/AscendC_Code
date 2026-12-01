@@ -1,0 +1,94 @@
+{
+  "source_case": "npu_cases[0]",
+  "function": "impl",
+  "attributes": {},
+  "inputs": [
+    {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "x.bin",
+          "dtype": "float32",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 65536,
+          "elements": 16384,
+          "range": [
+            -10,
+            10
+          ],
+          "value": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "name": "clip_value_min",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "clip_value_min.bin",
+          "dtype": "float32",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 65536,
+          "elements": 16384,
+          "range": [
+            -5,
+            0
+          ],
+          "value": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "name": "clip_value_max",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "clip_value_max.bin",
+          "dtype": "float32",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 65536,
+          "elements": 16384,
+          "range": [
+            0,
+            5
+          ],
+          "value": null,
+          "url": null
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "y.bin",
+          "dtype": "float32",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 65536,
+          "elements": 16384,
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "tol": 0.0001
+        }
+      ]
+    }
+  ]
+}
