@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "problem_id": "6ad9d60b3ff2fef7e8257053",
+  "code_template": "gitcode_template_noopapi",
+  "files": [
+    {
+      "path": "build.sh",
+      "editable": false,
+      "sha256": "fbec547fc610ecb610f0e028399a3cf889ab760af6f10552e91c9e7eebdb0c0a"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "editable": false,
+      "sha256": "2012d4457caba53632b53a68da6c0011a16c5295263f5e62c753d6be5b68f4d7"
+    },
+    {
+      "path": "examples/CMakeLists.txt",
+      "editable": false,
+      "sha256": "2f9f1530be186fa91c81bbbfb1336473fdeea84e4e520331c7b49a9411ac3cac"
+    },
+    {
+      "path": "examples/run.sh",
+      "editable": false,
+      "sha256": "70da551300cb0b4d7dbe6a15e6bc90c95ef7deb539bf37c6874c2d3c18933acc"
+    },
+    {
+      "path": "examples/sample_support.h",
+      "editable": false,
+      "sha256": "3af9ffac518aac44ec947fbc9fbbe947d68a6c53a080f28b7f926037fbb8e31e"
+    },
+    {
+      "path": "examples/test_aclnn_poisson_nll_loss.cpp",
+      "editable": false,
+      "sha256": "93de3181b5abe16873439ad6223d5032bc98bda9b174ad6bdadbe1fe0267cf0e"
+    },
+    {
+      "path": "op_host/CMakeLists.txt",
+      "editable": false,
+      "sha256": "1de444d1f669aabeb63b73b636b64a1532d74d7e056956150ba1465073aed96b"
+    },
+    {
+      "path": "op_host/poisson_nll_loss_def.cpp",
+      "editable": true,
+      "sha256": "ae88f82e8b5f2fb17f0f24ee0a643caa55b66a426921d08bab7e1269660d85a3"
+    },
+    {
+      "path": "op_host/poisson_nll_loss_infershape.cpp",
+      "editable": true,
+      "sha256": "49f1628f810c1b77014d53ca8bb0f3e9aa77654ae49561d4a6b2f57188b5b920"
+    },
+    {
+      "path": "op_host/poisson_nll_loss_tiling.cpp",
+      "editable": true,
+      "sha256": "4399c10e00cc06cb42afcf34d558b8505316115917bd03ea5334a0ee63c90549"
+    },
+    {
+      "path": "op_kernel/CMakeLists.txt",
+      "editable": false,
+      "sha256": "803fb189cb5bb83c1003e43e7df99db42fc838fa53ea8f0fce9dc6ccd3561d6b"
+    },
+    {
+      "path": "op_kernel/poisson_nll_loss_tiling_data.h",
+      "editable": true,
+      "sha256": "9a3377a42fb3d955fc176fdece2903bc3c15c65df723fe0ea5dbfce31bd18e12"
+    },
+    {
+      "path": "op_kernel/poisson_nll_loss_tiling_key.h",
+      "editable": true,
+      "sha256": "b8f84ae5e836e255a018ab8883fe465b1d105b2c0b45403615e400f9f9f66ba9"
+    },
+    {
+      "path": "op_kernel/poisson_nll_loss.cpp",
+      "editable": true,
+      "sha256": "25ac882f66a07c77135fc02545703bac4edf37a4e50910edfe1bd083fbe5b0c4"
+    },
+    {
+      "path": "op_kernel/poisson_nll_loss.h",
+      "editable": true,
+      "sha256": "4ff87212ac869ac49c12cfe06d1d88b02318411aa59e100310af598a8e4f39e9"
+    },
+    {
+      "path": "README.md",
+      "editable": false,
+      "sha256": "7f9bf3a841a3988ffb551f5ad168d00abc24e8f043be996c856d06c9d508e1a4"
+    },
+    {
+      "path": "samples/case.json",
+      "editable": false,
+      "sha256": "cda2daf61512555bd0ccc13411ad3006c43ca0f9b661810f0b5f98d8fe00c60b"
+    },
+    {
+      "path": "samples/reference.py",
+      "editable": false,
+      "sha256": "606ded98b5b98d56a7e8dc2c6371ae2e6a05da55f46d39eddc9678f59ce16b06"
+    },
+    {
+      "path": "samples/sample.py",
+      "editable": false,
+      "sha256": "206c4b230980e5fbc0afb817d2c77d57317401b94af5e81082ef2182fc6c3c31"
+    },
+    {
+      "path": "tests/ut/cmake/BuildGoogleTest.cmake",
+      "editable": false,
+      "sha256": "51270daff5b349ce5f21f73e18d0b561f179541864158cafdef440ac7f81de93"
+    },
+    {
+      "path": "tests/ut/CMakeLists.txt",
+      "editable": false,
+      "sha256": "e70603001838ad68d0fb6ab3d6120cc31d2c43961edd68f7076e5454151718ef"
+    },
+    {
+      "path": "tests/ut/common/any_value.h",
+      "editable": false,
+      "sha256": "94c3bc4b66b984c67565fa140a780154fc2423ee37164397590fc08dc57d07ca"
+    },
+    {
+      "path": "tests/ut/common/infershape_case_executor.cpp",
+      "editable": false,
+      "sha256": "daa97c41fc64e205aa845f9cf248401d945424bc10da5893c286a87cb1a2866f"
+    },
+    {
+      "path": "tests/ut/common/infershape_case_executor.h",
+      "editable": false,
+      "sha256": "94b126cff506fe0340a887c135685b7ac2e3779cf20b1fcdf496e50924474423"
+    },
+    {
+      "path": "tests/ut/common/infershape_context_faker.cpp",
+      "editable": false,
+      "sha256": "98e57a09b514b9473c712e3df49b74278519b4b433c0c70ef8fc07f09390bd94"
+    },
+    {
+      "path": "tests/ut/common/infershape_context_faker.h",
+      "editable": false,
+      "sha256": "9acca6cc6c3078fc4734a6d5ca12a65c2db1af5664b0371793f89cd2bb0b4415"
+    },
+    {
+      "path": "tests/ut/common/tiling_case_executor.cpp",
+      "editable": false,
+      "sha256": "c3e1fbc6c8bbd9ac4e1e4816e114a93ebf4bf226c13d051971cb4b1f86494516"
+    },
+    {
+      "path": "tests/ut/common/tiling_case_executor.h",
+      "editable": false,
+      "sha256": "3046db4183f72778f3a4162617fde703d613dc9d7b5fbcbadf9cb45357ee4e5c"
+    },
+    {
+      "path": "tests/ut/common/tiling_context_faker.cpp",
+      "editable": false,
+      "sha256": "62f60bb4fc01448dbe88383c0e383a9446c95b3ca3662cb1b41a16e4c4a5d192"
+    },
+    {
+      "path": "tests/ut/common/tiling_context_faker.h",
+      "editable": false,
+      "sha256": "32fdc0c5bf68133fb37482413ae24dd3c0bda2cf314e9607fc6d8e174fc36ef3"
+    },
+    {
+      "path": "tests/ut/op_host/CMakeLists.txt",
+      "editable": false,
+      "sha256": "e1e9b1fe7ce54032071a9ed8ed3b824ba3f44f6de7ce444c3bed000a7d5c7a06"
+    },
+    {
+      "path": "tests/ut/op_host/test_op_host_main.cpp",
+      "editable": false,
+      "sha256": "30ace751e2052ff8bb21a0015b22ad83d5d88a4f311f0199091e1532d403f944"
+    },
+    {
+      "path": "tests/ut/op_host/test_poisson_nll_loss_tiling.cpp",
+      "editable": false,
+      "sha256": "53f072f00bf8c9147b3618ed022d171f32282a99c5510ad12185fc1e479f3582"
+    },
+    {
+      "path": "tests/ut/op_kernel/CMakeLists.txt",
+      "editable": false,
+      "sha256": "c6f811f1028bf7782856fc14c27df118256921448f365d39e0d5df6235f3cec7"
+    },
+    {
+      "path": "tests/ut/op_kernel/poisson_nll_loss_data/README.md",
+      "editable": false,
+      "sha256": "ffd9bb0b039727b52ed5ea3df627fb669ccd53b6752297d93bc8de786f76a934"
+    },
+    {
+      "path": "tests/ut/op_kernel/poisson_nll_loss_tiling.h",
+      "editable": false,
+      "sha256": "1e00f90dcf43659cc1f140b00a94699fc644c3a10fbd8b5b745aef4039f5d0de"
+    },
+    {
+      "path": "tests/ut/op_kernel/test_poisson_nll_loss.cpp",
+      "editable": false,
+      "sha256": "7459ec42111fc726c354a879c231ac052623ae417522d5311db4fd42fa9961f7"
+    },
+    {
+      "path": "tests/ut/run.sh",
+      "editable": false,
+      "sha256": "3a660b86d7c304fee15edb7518f9347ef1a293d7a572c2346022dc04c50c02cc"
+    }
+  ]
+}

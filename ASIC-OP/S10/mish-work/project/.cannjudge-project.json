@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "problem_id": "6ad9cfab3ff2fef7e8227643",
+  "code_template": "gitcode_template_noopapi",
+  "files": [
+    {
+      "path": "build.sh",
+      "editable": false,
+      "sha256": "ee289a329a51c0b385f7e99f74bda038cfe86bf3b229f681cc535789daf73133"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "editable": false,
+      "sha256": "d116b2d18165d20727be0f8dfb910660beaf274dcecd5b4643838d5aaef48cc4"
+    },
+    {
+      "path": "examples/CMakeLists.txt",
+      "editable": false,
+      "sha256": "9fa4a495192e61709b2879e713a4dac86ab89aa64de5aa561979c87193652669"
+    },
+    {
+      "path": "examples/run.sh",
+      "editable": false,
+      "sha256": "957c18836b1b0ff4fa6faa37fb2eaa459aa9cd0db5e071c2f15ceaa90efd66e9"
+    },
+    {
+      "path": "examples/sample_support.h",
+      "editable": false,
+      "sha256": "3af9ffac518aac44ec947fbc9fbbe947d68a6c53a080f28b7f926037fbb8e31e"
+    },
+    {
+      "path": "examples/test_aclnn_mish.cpp",
+      "editable": false,
+      "sha256": "0a7e91370a086ca651f3a9d0cef558ce8244e900debf0d1f0f58ebe505b1de79"
+    },
+    {
+      "path": "op_host/CMakeLists.txt",
+      "editable": false,
+      "sha256": "1de444d1f669aabeb63b73b636b64a1532d74d7e056956150ba1465073aed96b"
+    },
+    {
+      "path": "op_host/mish_def.cpp",
+      "editable": true,
+      "sha256": "d5ffdae171ab759757df7c25119bf6f26e591c31d82b673a34219c4c16527cc1"
+    },
+    {
+      "path": "op_host/mish_infershape.cpp",
+      "editable": true,
+      "sha256": "facc4ec373e31a49608d5cb7dde69d72d1eabc7e0e259068708c8bdfd4c4f25c"
+    },
+    {
+      "path": "op_host/mish_tiling.cpp",
+      "editable": true,
+      "sha256": "1d911c7bf651ce0d5c78057eb7156f86a1c36c4cb397d1de19818383d73f91df"
+    },
+    {
+      "path": "op_kernel/CMakeLists.txt",
+      "editable": false,
+      "sha256": "803fb189cb5bb83c1003e43e7df99db42fc838fa53ea8f0fce9dc6ccd3561d6b"
+    },
+    {
+      "path": "op_kernel/mish_tiling_data.h",
+      "editable": true,
+      "sha256": "5699dd272a48a3efb2068ea84a02a8010fd0c33dadc2f9844967a8d176011022"
+    },
+    {
+      "path": "op_kernel/mish_tiling_key.h",
+      "editable": true,
+      "sha256": "8a85ab0b9f8b9ba6fc6ab58a8613a9d2c46e0d0a8afc6ac1a4da61fd3338c72f"
+    },
+    {
+      "path": "op_kernel/mish.cpp",
+      "editable": true,
+      "sha256": "aa04da74507616f34649e15710cad14e6057803cdb80512289629d545f25d3b3"
+    },
+    {
+      "path": "op_kernel/mish.h",
+      "editable": true,
+      "sha256": "b87d40b892cb807d3b1978f50e58d68a4b2d84760ddc602d90862f395f8f1d6a"
+    },
+    {
+      "path": "README.md",
+      "editable": false,
+      "sha256": "7f9bf3a841a3988ffb551f5ad168d00abc24e8f043be996c856d06c9d508e1a4"
+    },
+    {
+      "path": "samples/case.json",
+      "editable": false,
+      "sha256": "e7cded79fcae38d582cf0a42dd92c59cbdc979c4b7158e27d45b7aea247befa5"
+    },
+    {
+      "path": "samples/reference.py",
+      "editable": false,
+      "sha256": "9a25a31e3efdfd389cf67f98988e22d779b2854933d11f8cbcc1ab68e9659168"
+    },
+    {
+      "path": "samples/sample.py",
+      "editable": false,
+      "sha256": "e61c93ce609b881489bf4a29dd4ec7096a8fac191092ce317d5991f9d2617437"
+    },
+    {
+      "path": "tests/ut/cmake/BuildGoogleTest.cmake",
+      "editable": false,
+      "sha256": "51270daff5b349ce5f21f73e18d0b561f179541864158cafdef440ac7f81de93"
+    },
+    {
+      "path": "tests/ut/CMakeLists.txt",
+      "editable": false,
+      "sha256": "74b202fffed5cbb9da120f2db5870609bab4d29fa3646fbf377dc55d2e318af9"
+    },
+    {
+      "path": "tests/ut/common/any_value.h",
+      "editable": false,
+      "sha256": "94c3bc4b66b984c67565fa140a780154fc2423ee37164397590fc08dc57d07ca"
+    },
+    {
+      "path": "tests/ut/common/infershape_case_executor.cpp",
+      "editable": false,
+      "sha256": "daa97c41fc64e205aa845f9cf248401d945424bc10da5893c286a87cb1a2866f"
+    },
+    {
+      "path": "tests/ut/common/infershape_case_executor.h",
+      "editable": false,
+      "sha256": "94b126cff506fe0340a887c135685b7ac2e3779cf20b1fcdf496e50924474423"
+    },
+    {
+      "path": "tests/ut/common/infershape_context_faker.cpp",
+      "editable": false,
+      "sha256": "98e57a09b514b9473c712e3df49b74278519b4b433c0c70ef8fc07f09390bd94"
+    },
+    {
+      "path": "tests/ut/common/infershape_context_faker.h",
+      "editable": false,
+      "sha256": "9acca6cc6c3078fc4734a6d5ca12a65c2db1af5664b0371793f89cd2bb0b4415"
+    },
+    {
+      "path": "tests/ut/common/tiling_case_executor.cpp",
+      "editable": false,
+      "sha256": "c3e1fbc6c8bbd9ac4e1e4816e114a93ebf4bf226c13d051971cb4b1f86494516"
+    },
+    {
+      "path": "tests/ut/common/tiling_case_executor.h",
+      "editable": false,
+      "sha256": "3046db4183f72778f3a4162617fde703d613dc9d7b5fbcbadf9cb45357ee4e5c"
+    },
+    {
+      "path": "tests/ut/common/tiling_context_faker.cpp",
+      "editable": false,
+      "sha256": "62f60bb4fc01448dbe88383c0e383a9446c95b3ca3662cb1b41a16e4c4a5d192"
+    },
+    {
+      "path": "tests/ut/common/tiling_context_faker.h",
+      "editable": false,
+      "sha256": "32fdc0c5bf68133fb37482413ae24dd3c0bda2cf314e9607fc6d8e174fc36ef3"
+    },
+    {
+      "path": "tests/ut/op_host/CMakeLists.txt",
+      "editable": false,
+      "sha256": "11be12e337ba28748d0fbddd71e21523656153b5c4ac742f5e5828a9bc754772"
+    },
+    {
+      "path": "tests/ut/op_host/test_mish_tiling.cpp",
+      "editable": false,
+      "sha256": "5a1440ce371bf811bba4b848fabafa72759bc9065157b4a1bcf7354cc73830dd"
+    },
+    {
+      "path": "tests/ut/op_host/test_op_host_main.cpp",
+      "editable": false,
+      "sha256": "d5b78bc178abf429ab11516262de1913c1f03ca2f91fd23a0c800197d6e52947"
+    },
+    {
+      "path": "tests/ut/op_kernel/CMakeLists.txt",
+      "editable": false,
+      "sha256": "60c2b5290e48de2b6fc50e9b8b6e68fe01af226caa2bb249b0ee972a2b17c6c2"
+    },
+    {
+      "path": "tests/ut/op_kernel/mish_data/README.md",
+      "editable": false,
+      "sha256": "ffd9bb0b039727b52ed5ea3df627fb669ccd53b6752297d93bc8de786f76a934"
+    },
+    {
+      "path": "tests/ut/op_kernel/mish_tiling.h",
+      "editable": false,
+      "sha256": "eb3de67370d01092ebc3f67db970c8839235e22a45f0096eb1ac35a39a7f2265"
+    },
+    {
+      "path": "tests/ut/op_kernel/test_mish.cpp",
+      "editable": false,
+      "sha256": "5de6b2aa9c19284200c5df7b43fe35eece12a336c02f89274f00d80938a6a20e"
+    },
+    {
+      "path": "tests/ut/run.sh",
+      "editable": false,
+      "sha256": "b4b5b720fcae739a3035286933138e7a9ce0f3da2f64d730354315137b53ffe4"
+    }
+  ]
+}
