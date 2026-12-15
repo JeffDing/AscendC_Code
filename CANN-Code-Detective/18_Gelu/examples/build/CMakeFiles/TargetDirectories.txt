@@ -1,3 +1,0 @@
-/mnt/workspace/work_dir/gelu-work/project/code/examples/build/CMakeFiles/rebuild_cache.dir
-/mnt/workspace/work_dir/gelu-work/project/code/examples/build/CMakeFiles/sample.dir
-/mnt/workspace/work_dir/gelu-work/project/code/examples/build/CMakeFiles/edit_cache.dir
