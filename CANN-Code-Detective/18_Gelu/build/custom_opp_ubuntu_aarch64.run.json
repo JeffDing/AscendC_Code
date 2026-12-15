@@ -1,0 +1,26 @@
+{
+  "componentGroups" : {},
+  "components" : {},
+  "errorOnAbsoluteInstallDestination" : false,
+  "formatVersionMajor" : 1,
+  "formatVersionMinor" : 0,
+  "installationTypes" : {},
+  "packageDescriptionFile" : "/opt/buildtools/cmake-3.20.5-linux-aarch64/share/cmake-3.20/Templates/CPack.GenericDescription.txt",
+  "packageDescriptionSummary" : "CPack opp project",
+  "packageName" : "gelu_op_prj",
+  "packageVersion" : "0.1.1",
+  "projects" : 
+  [
+    {
+      "component" : "ALL",
+      "components" : [],
+      "directory" : "/mnt/workspace/work_dir/gelu-work/project/code/build",
+      "installationTypes" : [],
+      "projectName" : "gelu_op_prj",
+      "subDirectory" : "/"
+    }
+  ],
+  "setDestdir" : false,
+  "stripFiles" : false,
+  "warnOnAbsoluteInstallDestination" : false
+}
