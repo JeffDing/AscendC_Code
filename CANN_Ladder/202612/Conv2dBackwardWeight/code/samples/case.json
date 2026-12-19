@@ -1,0 +1,84 @@
+{
+  "source_case": "npu_cases[0]",
+  "function": "impl",
+  "attributes": {
+    "kernel_h": 3,
+    "kernel_w": 3,
+    "stride": 1,
+    "padding": 0,
+    "dilation": 1
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "x.bin",
+          "dtype": "float32",
+          "shape": [
+            1,
+            4,
+            8,
+            8
+          ],
+          "bytes": 1024,
+          "elements": 256,
+          "range": [
+            -10,
+            10
+          ],
+          "value": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "name": "grad_output",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "grad_output.bin",
+          "dtype": "float32",
+          "shape": [
+            1,
+            4,
+            6,
+            6
+          ],
+          "bytes": 576,
+          "elements": 144,
+          "range": [
+            -1,
+            1
+          ],
+          "value": null,
+          "url": null
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "grad_weight",
+      "kind": "required",
+      "tensors": [
+        {
+          "file": "grad_weight.bin",
+          "dtype": "float32",
+          "shape": [
+            4,
+            4,
+            3,
+            3
+          ],
+          "bytes": 576,
+          "elements": 144,
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "tol": 0.0001
+        }
+      ]
+    }
+  ]
+}
